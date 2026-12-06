@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Debajit Das — Finance & Analytics Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F6F2E9;
+      --ink-dark: #2C221E;
+      --ink-muted: #6B5B53;
+      --shelf-wood: #A86A3E;
+      --shelf-edge: #7E4B27;
+      --shelf-shadow: #DFD8C8;
+      --pill-bg: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(rgba(44, 34, 30, 0.035) 1px, transparent 0);
+      background-size: 22px 22px;
+      color: var(--ink-dark);
+      font-family: 'Lora', Georgia, serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* Navigation */
+    nav {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      justify-content: center;
+      gap: 3.5rem;
+      padding: 2.2rem 1rem 1.5rem;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      font-family: 'Lora', serif;
+      font-size: 1rem;
+      color: var(--ink-dark);
+      cursor: pointer;
+      position: relative;
+      padding-bottom: 4px;
+      transition: opacity 0.2s;
+    }
+
+    nav button::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 1.5px;
+      background: var(--ink-dark);
+      transition: width 0.25s ease;
+    }
+
+    nav button:hover::after { width: 100%; }
+
+    /* Hero */
+    header {
+      text-align: center;
+      max-width: 680px;
+      padding: 0.5rem 1.5rem 2.2rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+      margin-bottom: 0.45rem;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      color: var(--ink-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .purpose {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 560px;
+      margin: 0 auto 1rem;
+    }
+
+    .contact-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+    }
+
+    .contact-pill {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(44, 34, 30, 0.14);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      color: var(--ink-dark);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .contact-pill:hover {
+      background: #FFF;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(44, 34, 30, 0.08);
+    }
+
+    /* Bookshelf Stage */
+    .stage {
+      width: 100%;
+      max-width: 860px;
+      padding: 1.5rem 1.5rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .shelf-label {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      margin-bottom: 0.4rem;
+      padding: 0 0.5rem;
+    }
+
+    .shelf-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 740px;
+      margin-bottom: 3.2rem;
+    }
+
+    .books-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: clamp(12px, 2.4vw, 24px);
+      min-height: 185px;
+      padding: 2.4rem 1.5rem 0;
+      position: relative;
+      z-index: 3;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+
+    .books-row::-webkit-scrollbar { height: 4px; }
+    .books-row::-webkit-scrollbar-thumb { background: rgba(44,34,30,0.2); border-radius: 4px; }
+
+    /* Individual Book */
+    .book {
+      position: relative;
+      width: clamp(54px, 7.5vw, 72px);
+      height: var(--h, 156px);
+      background: var(--color, #D47A46);
+      border-radius: 3px 4px 2px 2px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 6px;
+      box-shadow:
+        inset 4px 0 6px rgba(255, 255, 255, 0.18),
+        inset -4px 0 8px rgba(0, 0, 0, 0.18),
+        3px 0 8px rgba(44, 34, 30, 0.16);
+      transform-origin: bottom center;
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+      flex-shrink: 0;
+      animation: bookDrop 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes bookDrop {
+      from { opacity: 0; transform: translateY(-18px) rotate(var(--tilt, 0deg)); }
+      to { opacity: 1; transform: translateY(0) rotate(var(--tilt, 0deg)); }
+    }
+
+    .book::before, .book::after {
+      content: '';
+      width: 76%;
+      height: 2px;
+      background: rgba(255, 248, 235, 0.38);
+      border-radius: 1px;
+    }
+
+    .book:hover {
+      transform: translateY(-14px) rotate(0deg) scale(1.03);
+      box-shadow:
+        inset 4px 0 6px rgba(255, 255, 255, 0.25),
+        inset -4px 0 8px rgba(0, 0, 0, 0.2),
+        0 14px 22px rgba(44, 34, 30, 0.22);
+      z-index: 10;
+    }
+
+    .book-spine-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #FFFDF9;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+      max-height: 112px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .book-count-dot {
+      position: absolute;
+      top: -7px;
+      right: -6px;
+      background: var(--ink-dark);
+      color: #FFF;
+      font-family: 'Lora', serif;
+      font-size: 0.65rem;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    /* Floating Pill Tooltip */
+    .book-tooltip {
+      position: absolute;
+      top: -42px;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      background: var(--pill-bg);
+      color: var(--ink-dark);
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(44, 34, 30, 0.12);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 20;
+    }
+
+    .book:hover .book-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Wooden Plank + Angled Wall Shadow */
+    .plank {
+      height: 14px;
+      width: 100%;
+      background: linear-gradient(to bottom, var(--shelf-wood), var(--shelf-edge));
+      border-radius: 2px;
+      position: relative;
+      z-index: 4;
+      box-shadow: 0 4px 8px rgba(44, 34, 30, 0.18);
+    }
+
+    .wall-shadow {
+      height: 36px;
+      width: 96%;
+      margin-left: -18px;
+      background: var(--shelf-shadow);
+      clip-path: polygon(22px 0%, 100% 0%, calc(100% - 22px) 100%, 0% 100%);
+      opacity: 0.78;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Status banner */
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: -1.4rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      padding: 1.5rem 1rem 2.5rem;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-icons {
+      display: flex;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .footer-icons a {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+      color: var(--bg-cream);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .footer-icons a:hover {
+      background: var(--ink-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Modal / Reader Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 26, 22, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #FCF9F2;
+      border: 1px solid rgba(44, 34, 30, 0.14);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.8rem;
+      box-shadow: 0 24px 60px rgba(24, 18, 15, 0.3);
+      position: relative;
+      animation: modalRise 0.25s ease;
+    }
+
+    @keyframes modalRise {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(44, 34, 30, 0.1);
+      padding-bottom: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 3px 9px;
+      border-radius: 4px;
+      color: #FFF;
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+    }
+
+    .close-btn {
+      background: rgba(44, 34, 30, 0.08);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--ink-dark);
+    }
+
+    .project-item {
+      background: #FFFFFF;
+      border: 1px solid rgba(44, 34, 30, 0.1);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .file-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #EFE9DC;
+      color: var(--ink-dark);
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 0.85rem;
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Lora', serif;
+      font-size: 0.82rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      border: 1px solid var(--ink-dark);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--ink-dark);
+      color: #FFFDF9;
+    }
+
+    .btn-primary:hover { background: #463731; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink-dark);
+    }
+
+    .btn-outline:hover { background: rgba(44, 34, 30, 0.06); }
+
+    .preview-frame {
+      width: 100%;
+      height: 430px;
+      border: 1px solid rgba(44, 34, 30, 0.15);
+      border-radius: 8px;
+      margin-top: 0.9rem;
+      display: none;
+    }
+
+    .preview-frame.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <button onclick="openInfoModal('about')">About</button>
+    <button onclick="document.getElementById('shelves').scrollIntoView({behavior:'smooth'})">Projects</button>
+    <button onclick="openInfoModal('contact')">Contact</button>
+  </nav>
+
+  <header>
+    <h1>Debajit Das</h1>
+    <p class="subtitle">Financial Modeling, Valuation, FP&amp;A &amp; Data Analytics</p>
+    <p class="purpose">
+      A curated shelf of practical financial models, valuation case studies, reconciliation workflows, and analytical scripts—open any volume below to inspect the methodology and deliverables.
+    </p>
+    <div class="contact-strip">
+      <a class="contact-pill" href="tel:+918133938318">📞 +91 8133938318</a>
+      <span class="contact-pill">📍 Tezpur, Assam</span>
+      <a class="contact-pill" href="https://github.com/debojitcpu" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="stage" id="shelves">
+    <!-- Top Shelf: Case Studies & Models -->
+    <div class="shelf-label">
+      <span>I. Case Studies &amp; Financial Models</span>
+      <span id="cat-count">Loading shelf...</span>
+    </div>
+    <div class="shelf-wrapper">
+      <div class="books-row" id="top-shelf"></div>
+      <div class="plank"></div>
+      <div class="wall-shadow"></div>
+    </div>
+
+    <!-- Bottom Shelf: Certificates -->
+    <div class="shelf-label">
+      <span>II. Certifications &amp; Credentials</span>
+      <span id="cert-count">Loading shelf...</span>
+    </div>
+    <div class="shelf-wrapper">
+      <div class="books-row" id="bottom-shelf"></div>
+      <div class="plank"></div>
+      <div class="wall-shadow"></div>
+    </div>
+
+    <p class="status-note" id="sync-status"></p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Debajit Das &bull; Financial &amp; Data Analytics Portfolio</p>
+    <div class="footer-icons">
+      <a href="tel:+918133938318" title="Call +91 8133938318">☎</a>
+      <a href="https://github.com/debojitcpu" target="_blank" rel="noopener" title="GitHub">GH</a>
+      <a href="#contact" onclick="openInfoModal('contact'); return false;" title="Contact Details">@</a>
+    </div>
+  </footer>
+
+  <!-- Book Reader Modal -->
+  <div class="modal-backdrop" id="reader-modal" onclick="if(event.target===this) closeModal('reader-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag" id="modal-tag">Category</span>
+          <h2 id="modal-title">Book Title</h2>
+        </div>
+        <button class="close-btn" onclick="closeModal('reader-modal')">&times;</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- About / Contact Modal -->
+  <div class="modal-backdrop" id="info-modal" onclick="if(event.target===this) closeModal('info-modal')">
+    <div class="modal-card" style="max-width: 540px;">
+      <div class="modal-header">
+        <h2 id="info-title">About</h2>
+        <button class="close-btn" onclick="closeModal('info-modal')">&times;</button>
+      </div>
+      <div id="info-body" style="line-height: 1.65; color: var(--ink-muted); font-size: 0.95rem;"></div>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz5stR6i3SzBjNOM47pJdaN61hm0z7CMmO0r4NsozrLYolxi440ZYADl9NarspJD42wWA/exec';
+
+    const PALETTE = ['#D47A46', '#C88D48', '#5B8488', '#3F5E6B', '#B85D43', '#7A8B69', '#9E6240'];
+    const HEIGHTS = [158, 146, 164, 152, 160, 148];
+    const TILTS = ['0deg', '-1.2deg', '0deg', '1.4deg', '0deg', '-0.8deg'];
+
+    const FALLBACK_DATA = {
+      categories: [
+        {
+          name: 'Excel Case Studies',
+          files: [{
+            title: 'Monthly MIS & Variance Analysis Model',
+            type: 'XLSX',
+            updated: 'Dec 2026',
+            description: 'Automated budget-vs-actual variance tracker with dynamic PivotTables, XLOOKUP reconciliation, and executive KPI summary.',
+            previewUrl: '',
+            downloadUrl: ''
+          }]
+        },
+        {
+          name: 'Financial Modeling & Valuation',
+          files: [{
+            title: '3-Statement DCF Valuation Case Study',
+            type: 'PDF',
+            updated: 'Dec 2026',
+            description: 'Full 5-year revenue build, working capital schedule, WACC derivation, and terminal value sensitivity matrix.',
+            previewUrl: '',
+            downloadUrl: ''
+          }]
+        },
+        {
+          name: 'Tally & GST',
+          files: [{
+            title: 'GSTR-2B vs Purchase Register Reconciliation',
+            type: 'XLSX',
+            updated: 'Dec 2026',
+            description: 'ITC eligibility audit trail, voucher verification workflow, and statutory compliance checklist.',
+            previewUrl: '',
+            downloadUrl: ''
+          }]
+        },
+        {
+          name: 'SQL Case Studies',
+          files: [{
+            title: 'Revenue Cohort & Margin Retention Queries',
+            type: 'SQL',
+            updated: 'Dec 2026',
+            description: 'Multi-table JOINs, CTEs, and Window Functions (DENSE_RANK, PARTITION BY) analyzing customer profitability.',
+            previewUrl: '',
+            downloadUrl: ''
+          }]
+        },
+        {
+          name: 'Python',
+          files: [{
+            title: 'Automated Financial Ratio & Trend Analyzer',
+            type: 'PY',
+            updated: 'Dec 2026',
+            description: 'Pandas pipeline cleaning raw trial balance CSV exports and computing liquidity, solvency, and ROE metrics.',
+            previewUrl: '',
+            downloadUrl: ''
+          }]
+        }
+      ],
+      certificates: [
+        {
+          title: 'Financial Modeling & Valuation',
+          type: 'PDF',
+          updated: 'Tutedude',
+          description: 'Verified completion certificate covering 3-statement financial modeling, DCF valuation, and comparable company analysis.',
+          previewUrl: '',
+          downloadUrl: ''
+        },
+        {
+          title: 'Data Analytics & SQL',
+          type: 'PDF',
+          updated: 'Tutedude',
+          description: 'Verified completion certificate covering relational querying, aggregations, window functions, and business data analysis.',
+          previewUrl: '',
+          downloadUrl: ''
+        },
+        {
+          title: 'BFSI Career Launch Booster',
+          type: 'PDF',
+          updated: 'BFSI SSC',
+          description: 'Banking, Financial Services, and Insurance domain readiness credential.',
+          previewUrl: '',
+          downloadUrl: ''
+        }
+      ]
+    };
+
+    async function loadShelf() {
+      const statusEl = document.getElementById('sync-status');
+
+      try {
+        statusEl.textContent = 'Syncing latest files from Google Drive...';
+        const res = await fetch(APPS_SCRIPT_URL);
+        const data = await res.json();
+        renderShelves(data);
+        statusEl.textContent = 'Live synced with Google Drive • Read-only recruiter view';
+      } catch (err) {
+        console.error(err);
+        renderShelves(FALLBACK_DATA);
+        statusEl.textContent = 'Showing cached shelf (check Google Drive folder sharing permissions if live files are missing).';
+      }
+    }
+
+    function renderShelves(data) {
+      const topShelf = document.getElementById('top-shelf');
+      const bottomShelf = document.getElementById('bottom-shelf');
+      topShelf.innerHTML = '';
+      bottomShelf.innerHTML = '';
+
+      const categories = data.categories || [];
+      const certificates = data.certificates || [];
+
+      document.getElementById('cat-count').textContent = `${categories.length} Volumes`;
+      document.getElementById('cert-count').textContent = `${certificates.length} Credentials`;
+
+      if (categories.length === 0) {
+        topShelf.innerHTML = `<p style="color:var(--ink-muted); font-size:0.85rem; padding-bottom:1.5rem;">Create category folders inside your Google Drive master folder to display books here.</p>`;
+      }
+
+      categories.forEach((cat, idx) => {
+        const color = PALETTE[idx % PALETTE.length];
+        const book = createBookElement({
+          spine: cat.name,
+          tooltip: `${cat.name} (${cat.files.length})`,
+          color,
+          height: HEIGHTS[idx % HEIGHTS.length],
+          tilt: TILTS[idx % TILTS.length],
+          delay: idx * 0.06,
+          badge: cat.files.length,
+          onClick: () => openCategoryModal(cat, color)
+        });
+        topShelf.appendChild(book);
+      });
+
+      if (certificates.length === 0) {
+        bottomShelf.innerHTML = `<p style="color:var(--ink-muted); font-size:0.85rem; padding-bottom:1.5rem;">Drop certificate PDFs or images into your "Certificates" Drive folder to display them here.</p>`;
+      }
+
+      certificates.forEach((cert, idx) => {
+        const color = PALETTE[(idx + 2) % PALETTE.length];
+        const book = createBookElement({
+          spine: cert.title,
+          tooltip: cert.title,
+          color,
+          height: HEIGHTS[(idx + 1) % HEIGHTS.length] - 8,
+          tilt: TILTS[(idx + 2) % TILTS.length],
+          delay: (idx + categories.length) * 0.06,
+          badge: null,
+          onClick: () => openSingleCertificateModal(cert, color)
+        });
+        bottomShelf.appendChild(book);
+      });
+    }
+
+    function createBookElement({ spine, tooltip, color, height, tilt, delay, badge, onClick }) {
+      const el = document.createElement('div');
+      el.className = 'book';
+      el.style.setProperty('--color', color);
+      el.style.setProperty('--h', `${height}px`);
+      el.style.setProperty('--tilt', tilt);
+      el.style.setProperty('--delay', `${delay}s`);
+      el.onclick = onClick;
+
+      el.innerHTML = `
+        <div class="book-tooltip">${escapeHtml(tooltip)}</div>
+        ${badge !== null ? `<span class="book-count-dot">${badge}</span>` : ''}
+        <span class="book-spine-text">${escapeHtml(spine)}</span>
+      `;
+      return el;
+    }
+
+    function openCategoryModal(cat, color) {
+      document.getElementById('modal-tag').textContent = 'Case Study Volume';
+      document.getElementById('modal-tag').style.background = color;
+      document.getElementById('modal-title').textContent = cat.name;
+
+      const body = document.getElementById('modal-body');
+      if (!cat.files || cat.files.length === 0) {
+        body.innerHTML = `<p style="color:var(--ink-muted); padding:1rem 0;">No files uploaded in this folder yet. Drop any PDF, XLSX, CSV, SQL, or Python file into the <strong>${escapeHtml(cat.name)}</strong> folder in Google Drive to publish it here.</p>`;
+      } else {
+        body.innerHTML = cat.files.map((file, i) => renderFileCard(file, i)).join('');
+      }
+
+      document.getElementById('reader-modal').classList.add('open');
+    }
+
+    function openSingleCertificateModal(cert, color) {
+      document.getElementById('modal-tag').textContent = 'Verified Credential';
+      document.getElementById('modal-tag').style.background = color;
+      document.getElementById('modal-title').textContent = cert.title;
+
+      const body = document.getElementById('modal-body');
+      body.innerHTML = renderFileCard(cert, 0, true);
+      document.getElementById('reader-modal').classList.add('open');
+    }
+
+    function renderFileCard(file, idx, autoExpand = false) {
+      const hasPreview = Boolean(file.previewUrl);
+      const hasDownload = Boolean(file.downloadUrl);
+
+      return `
+        <div class="project-item">
+          <div class="project-top">
+            <span class="project-title">${escapeHtml(file.title)}</span>
+            <span class="file-badge">${escapeHtml(file.type)} &bull; ${escapeHtml(file.updated || '')}</span>
+          </div>
+          <p class="project-desc">${escapeHtml(file.description)}</p>
+          <div class="project-actions">
+            ${hasPreview ? `<button class="btn btn-primary" onclick="togglePreview('prev-${idx}')">Preview Document</button>` : ''}
+            ${hasDownload ? `<a class="btn btn-outline" href="${file.downloadUrl}" target="_blank" rel="noopener">Download File ↓</a>` : ''}
+          </div>
+          ${hasPreview ? `<iframe id="prev-${idx}" class="preview-frame ${autoExpand ? 'active' : ''}" src="${file.previewUrl}" loading="lazy"></iframe>` : ''}
+        </div>
+      `;
+    }
+
+    function togglePreview(id) {
+      const frame = document.getElementById(id);
+      if (frame) frame.classList.toggle('active');
+    }
+
+    function openInfoModal(type) {
+      const title = document.getElementById('info-title');
+      const body = document.getElementById('info-body');
+
+      if (type === 'about') {
+        title.textContent = 'About Debajit Das';
+        body.innerHTML = `
+          <p style="margin-bottom:0.85rem;">B.Com (Honours) graduate and Junior Auditor based in Tezpur, Assam, building practical expertise across <strong>Corporate FP&amp;A, Financial Modeling &amp; Valuation, Statutory Audit, GST Compliance, SQL, and Python</strong>.</p>
+          <p>Every book on this shelf connects directly to live project deliverables—allowing hiring managers and finance teams to inspect models, queries, and documentation firsthand.</p>
+        `;
+      } else {
+        title.textContent = 'Get in Touch';
+        body.innerHTML = `
+          <p style="margin-bottom:0.9rem;">Available for Financial Analyst, FP&amp;A, Audit, and Data Analytics opportunities.</p>
+          <p style="margin-bottom:0.5rem;"><strong>Phone:</strong> <a href="tel:+918133938318" style="color:var(--ink-dark);">+91 8133938318</a></p>
+          <p style="margin-bottom:0.5rem;"><strong>Location:</strong> Tezpur, Assam, India</p>
+          <p><strong>GitHub:</strong> <a href="https://github.com/debojitcpu" target="_blank" rel="noopener" style="color:var(--ink-dark);">github.com/debojitcpu</a></p>
+        `;
+      }
+
+      document.getElementById('info-modal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    loadShelf();
+  </script>
+</body>
+</html>
